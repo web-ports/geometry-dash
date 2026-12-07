@@ -1,0 +1,90 @@
+{
+  "revision": "bdd38bf1f740c727",
+  "base_url": "runtimes/bdd38bf1f740c727/",
+  "image_url": "runtimes/bdd38bf1f740c727/image.bin",
+  "image_size": 91226112,
+  "defer_dlls": [
+    "geode.node-ids.dll",
+    "cvolton.level-id-api.dll",
+    "dankmeme.argon.dll",
+    "dankmeme.async-load-api.dll",
+    "dankmeme.globed2.dll",
+    "genizy.gn-math.dll",
+    "fleym.nongd.dll",
+    "eclipse.eclipse-menu.dll",
+    "hiimjustin000.demons_in_between.dll"
+  ],
+  "mods": [
+    {
+      "mod_id": "geode.node-ids",
+      "version": "1.24.0",
+      "sha256": "9485e2e5b68890f2dbc8579cb835678cc72fbde6007d5d8cb0d0a4aed99fcc60",
+      "dll": "geode.node-ids.dll"
+    },
+    {
+      "mod_id": "cvolton.level-id-api",
+      "version": "2.1.0",
+      "sha256": "318ef7a4cd2b8edcf11d8679b0f99ebc1587e24d3b3cce6a46bcf5ef198184e3",
+      "dll": "cvolton.level-id-api.dll"
+    },
+    {
+      "mod_id": "dankmeme.argon",
+      "version": "2.0.0-beta.1",
+      "sha256": "9de63b973d552846ae4d96c40a45ce46126a25706a5adc96e04bc165c3dea1b0",
+      "dll": "dankmeme.argon.dll"
+    },
+    {
+      "mod_id": "dankmeme.async-load-api",
+      "version": "1.0.0",
+      "sha256": "a43ee883607e30f354eaad452fe7cfb69ee147665fad99b74bb4e41e6c02d976",
+      "dll": "dankmeme.async-load-api.dll"
+    },
+    {
+      "mod_id": "dankmeme.globed2",
+      "version": "2.3.0",
+      "sha256": "26955652c10ded1f0f689452bc8e008c78c38e4b89d8d80b3d1fe346d948d503",
+      "dll": "dankmeme.globed2.dll"
+    },
+    {
+      "mod_id": "genizy.gn-math",
+      "version": "1.0.2",
+      "sha256": "769b2d8f78119c9ba80515658a363d97cd542e99a046128d227603dc6e00a0a9",
+      "dll": "genizy.gn-math.dll"
+    },
+    {
+      "mod_id": "fleym.nongd",
+      "version": "3.9.0",
+      "sha256": "9716ba5ec762666f8a3ee14167645e3b2d3626fdb35ac467a14d3eade7eed6ff",
+      "dll": "fleym.nongd.dll"
+    },
+    {
+      "mod_id": "eclipse.eclipse-menu",
+      "version": "1.10.1",
+      "sha256": "e73f0e4f23816abff392f6fb3fd58cbc7731420c0c7b71f2a239868d370dd406",
+      "dll": "eclipse.eclipse-menu.dll"
+    },
+    {
+      "mod_id": "hiimjustin000.demons_in_between",
+      "version": "1.7.5",
+      "sha256": "269016f39cff9f16585de5724490918c39dd07268f774443393530fb8051f191",
+      "dll": "hiimjustin000.demons_in_between.dll"
+    }
+  ],
+  "sha256": {
+    "gd.js": "c9d7dc85d988fa406d0758a452d4c87b1a6ae2d425404041966ad39b3033be54",
+    "gd.wasm": "4e2101d873619d2ecea98b3ea7b0de3651e43bc4d6329de8458f682e16c7d50e",
+    "image.bin": "86c80e7c3b849d0f1ed82bd023a8b4e3d6c08d27c36d420a33b39e91c12a69f6"
+  },
+  "validation": {
+    "functions": 149426,
+    "maximum_locals": 2834,
+    "maximum_total_locals": 2835,
+    "validated": true
+  },
+  "gd_version": "2.2091",
+  "geode_version": "6.0.0",
+  "database_name": "gd_port_v6",
+  "engine_js": "gd.js",
+  "source_fingerprint": "bdd38bf1f740c7270d36a921ee1913b65113bf27927083d95dc2d164516a7e72",
+  "split_manifest": "runtimes/bdd38bf1f740c727/split-assets.json"
+}

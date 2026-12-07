@@ -1,0 +1,122 @@
+[
+  {
+    "url": "gd.wasm",
+    "bytes": 419086220,
+    "sha256": "4e2101d873619d2ecea98b3ea7b0de3651e43bc4d6329de8458f682e16c7d50e",
+    "type": "application/wasm",
+    "parts": [
+      {
+        "url": "gd.wasm.part1",
+        "bytes": 20866662
+      },
+      {
+        "url": "gd.wasm.part2",
+        "bytes": 20866662
+      },
+      {
+        "url": "gd.wasm.part3",
+        "bytes": 20866662
+      },
+      {
+        "url": "gd.wasm.part4",
+        "bytes": 20866662
+      },
+      {
+        "url": "gd.wasm.part5",
+        "bytes": 20866662
+      },
+      {
+        "url": "gd.wasm.part6",
+        "bytes": 20866662
+      },
+      {
+        "url": "gd.wasm.part7",
+        "bytes": 20866662
+      },
+      {
+        "url": "gd.wasm.part8",
+        "bytes": 20866662
+      },
+      {
+        "url": "gd.wasm.part9",
+        "bytes": 20866662
+      },
+      {
+        "url": "gd.wasm.part10",
+        "bytes": 20866662
+      },
+      {
+        "url": "gd.wasm.part11",
+        "bytes": 20866662
+      },
+      {
+        "url": "gd.wasm.part12",
+        "bytes": 20866662
+      },
+      {
+        "url": "gd.wasm.part13",
+        "bytes": 20866662
+      },
+      {
+        "url": "gd.wasm.part14",
+        "bytes": 20866662
+      },
+      {
+        "url": "gd.wasm.part15",
+        "bytes": 20866662
+      },
+      {
+        "url": "gd.wasm.part16",
+        "bytes": 20866662
+      },
+      {
+        "url": "gd.wasm.part17",
+        "bytes": 20866662
+      },
+      {
+        "url": "gd.wasm.part18",
+        "bytes": 20866662
+      },
+      {
+        "url": "gd.wasm.part19",
+        "bytes": 20866662
+      },
+      {
+        "url": "gd.wasm.part20",
+        "bytes": 20866662
+      },
+      {
+        "url": "gd.wasm.part21",
+        "bytes": 1752980
+      }
+    ]
+  },
+  {
+    "url": "image.bin",
+    "bytes": 91226112,
+    "sha256": "86c80e7c3b849d0f1ed82bd023a8b4e3d6c08d27c36d420a33b39e91c12a69f6",
+    "type": "application/octet-stream",
+    "parts": [
+      {
+        "url": "image.bin.part1",
+        "bytes": 20866662
+      },
+      {
+        "url": "image.bin.part2",
+        "bytes": 20866662
+      },
+      {
+        "url": "image.bin.part3",
+        "bytes": 20866662
+      },
+      {
+        "url": "image.bin.part4",
+        "bytes": 20866662
+      },
+      {
+        "url": "image.bin.part5",
+        "bytes": 7759464
+      }
+    ]
+  }
+]
