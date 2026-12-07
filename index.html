@@ -1,12 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><script>
-/* GD_SERVER: GD servers this page plays online through (level browser, songs, Geode's mod index, Globed), tried in
-   order: the first that answers is used, and the next one takes over if it stops answering. Each is serve.py started
-   with --allow-origin for this page's address, or deployment/server.mjs with GD_ALLOWED_ORIGINS.
-   GD_FILES: where the game files are, tried in order; the folder this page is served from is tried last.
-   Test overrides: ?server=URL,URL and ?files=URL,URL */
 const GD_SERVER = ["http://127.0.0.1:8120/"];
-const GD_FILES = ["https://cdn.jsdelivr.net/gh/web-ports/geometry-dash@fb8ba5773db978268593d55d081e0d58c5e65645/", "https://raw.githack.com/web-ports/geometry-dash/fb8ba5773db978268593d55d081e0d58c5e65645/", "https://raw.githubusercontent.com/web-ports/geometry-dash/fb8ba5773db978268593d55d081e0d58c5e65645/"];
+const GD_FILES = ["https://cdn.jsdelivr.net/gh/web-ports/geometry-dash@eeb12c1d265446e5683cd60a86e4cb1e274ec591/", "https://raw.githack.com/web-ports/geometry-dash/eeb12c1d265446e5683cd60a86e4cb1e274ec591/", "https://raw.githubusercontent.com/web-ports/geometry-dash/eeb12c1d265446e5683cd60a86e4cb1e274ec591/"];
 (() => {
   const q = new URLSearchParams(location.search), folder = value => { const u = new URL(value.trim(), location.href); if (!/^https?:$/.test(u.protocol)) throw new Error('not http'); if (!u.pathname.endsWith('/')) u.pathname += '/'; u.search = u.hash = ''; return u.href; };
   const list = (param, fallback) => (q.get(param) ? q.get(param).split(',') : [].concat(fallback)).filter(Boolean).map(folder);
@@ -17,19 +12,27 @@ const GD_FILES = ["https://cdn.jsdelivr.net/gh/web-ports/geometry-dash@fb8ba5773
   let server = 0;
   Object.defineProperty(globalThis, 'GD_SERVER_URL', { get: () => servers[server] });
   globalThis.GD_FILE_HOSTS = files;
-  // The first GD server that answers /mods/status. With none, the game still starts, without online features.
   globalThis.gdServerReady = (async () => {
     const answers = servers.map(url => nativeFetch(url + 'mods/status', { cache: 'no-store', signal: AbortSignal.timeout(5000) }).then(r => r.ok, () => false));
     for (let i = 0; i < servers.length; i++) if (await answers[i]) { server = i; return servers[i]; }
-    console.warn('[gd-server] no GD server answered:', servers.join(', '));
+    console.warn('[gd-server] no GD server answered (' + servers.join(', ') + '): the game starts without online play. Run relay.py from https://github.com/web-ports/geometry-dash to play online.');
     return null;
   })();
-  // File requests go to the first host that has the file; a host that is down, refusing or missing the files is
-  // skipped from then on.
+  if (globalThis.AudioWorklet) {
+    const addModule = AudioWorklet.prototype.addModule;
+    AudioWorklet.prototype.addModule = function (url, options) {
+      return addModule.call(this, url, options).catch(async error => {
+        if (!String(url).startsWith('blob:')) throw error;
+        const bytes = new Uint8Array(await (await nativeFetch(url)).arrayBuffer());
+        let binary = ''; for (let i = 0; i < bytes.length; i += 32768) binary += String.fromCharCode.apply(null, bytes.subarray(i, i + 32768));
+        return addModule.call(this, 'data:text/javascript;base64,' + btoa(binary), options);
+      });
+    };
+  }
   let preferred = 0;
   globalThis.fetch = async (input, init) => {
     const request = input instanceof Request ? input : null, url = request ? request.url : String(input);
-    if (url === 'vnet') {                                                   // the runtime's network relay
+    if (url === 'vnet') {
       const using = server;
       try { return await nativeFetch(servers[using] + 'vnet', init); }
       catch (error) {
@@ -156,7 +159,7 @@ const GD_FILES = ["https://cdn.jsdelivr.net/gh/web-ports/geometry-dash@fb8ba5773
   <div id="status"></div>
   <div id="bar"><div></div></div>
 </div></div>
-<script>/* split-loader.js */
+<script>
 /* Exact runtime routes, bounded transfers and ordered Blob reconstruction. */
 function createSplitLoader(assets, element, {baseURL=document.baseURI, concurrency=2, streaming=false}={}) {
   if (streaming) return createSplitStreamLoader(assets, element, baseURL);
@@ -292,7 +295,7 @@ function createSplitStreamLoader(assets, element, baseURL) {
 }
 
 </script>
-<script>/* save-migration.js */
+<script>
 /* Atomically preserve old saves in a separate Geode 6 browser namespace.
    Old native mod archives are retained as backups, outside the active mod dir. */
 async function migrateGDSaves() {
@@ -348,7 +351,7 @@ async function migrateGDSaves() {
 }
 
 </script>
-<script>/* memory-settings.js */
+<script>
 /* Geode loader updates replace Geode.dll, which this site compiles ahead of
    time; only a site rebuild can apply them. Geode's own updater cannot run in
    a browser: a staged geode\update folder made every start exit immediately.
@@ -467,8 +470,7 @@ async function configureGDMemorySettings() {
 }
 
 </script>
-<script>/* offline.js */
-/* "Save for offline play" needs a service worker on the page's own site; this page loads from GitHub instead. */
+<script>
 globalThis.gdOffline = (() => {
   const message = 'Offline play is not available on this page. Levels and songs you download stay saved in this browser.';
   const api = {
@@ -567,7 +569,7 @@ const PORT_ENV = { GD_PORT_STEAM: 'offline', GD_PORT_APPID: '322170', GD_PORT_GU
   addEventListener('beforeunload', e => { if (started || modWorkPending()) { requestSave(true); e.preventDefault(); e.returnValue = ''; } });
   const q = new URLSearchParams(location.search);
   // Resolve against the deployed page, including hosts serving /games/gd/.
-  const siteRoot = new URL(document.baseURI);           // the game files (GD_FILES)
+  const siteRoot = new URL(document.baseURI);
   const modURL = path => path === 'runtime.json' ? new URL('runtime.json', siteRoot) : new URL('mods/' + path, GD_SERVER_URL);
   const installTimers = new Map(), watchedJobs = new Set();
   const installedModHashes = new Set();
@@ -721,9 +723,9 @@ const PORT_ENV = { GD_PORT_STEAM: 'offline', GD_PORT_APPID: '322170', GD_PORT_GU
       if (!selection.ok) throw new Error(`the game files (runtime.json) are not on ${GD_FILE_HOSTS.join(', ')}`);
       runtime = await selection.json();
       const compiled = new Set((runtime.mods || []).map(mod => mod.sha256));
-      await gdServerReady;
-      const response = await fetch(modURL('status'), { cache: 'no-store' }).catch(() => null);
-      if (!response?.ok) console.warn(`[gd-server] ${GD_SERVER_URL} is unavailable: online features will not work`);
+      const online = await gdServerReady;
+      const response = online ? await fetch(modURL('status'), { cache: 'no-store' }).catch(() => null) : null;
+      if (online && !response?.ok) console.warn(`[gd-server] ${online} did not answer the mod status`);
       const latest = new Map();
       for (const job of (response?.ok ? (await response.json()).jobs : []) || []) if (installedModHashes.has(job.sha256) && !compiled.has(job.sha256) && !latest.has(job.mod_id)) latest.set(job.mod_id, job);
       const pending = [...latest.values()].filter(job => job.state === 'queued' || job.state === 'building');
@@ -1133,8 +1135,7 @@ const PORT_ENV = { GD_PORT_STEAM: 'offline', GD_PORT_APPID: '322170', GD_PORT_GU
       await migrateGDSaves();
       await configureGDMemorySettings();
       await applyGDPortPolicy();
-      await gdServerReady;                                 // installed mods are checked with the chosen GD server
-      await reconcileSavedMods();
+      if (await gdServerReady) await reconcileSavedMods().catch(error => console.warn('[mods] installed mods were not checked:', error.message || error));
       await startAudio(M); // Sound resumes on a normal game interaction if autoplay is blocked.
       await loadRuntime();
       GD_Port(M).catch(e => { if (M.runtimeDisposed) return; status('Failed to start: ' + e); console.error(String(e && e.stack || e)); if (globalThis.__rxcSink) globalThis.__rxcSink.push('[web] main thread crashed: ' + (e && e.stack ? e.stack : e)); });
